@@ -103,3 +103,21 @@ Include:
 - What kinds of real problems you could apply these skills to in the future
 
 Display at least one image or screenshot showing your work.
+
+# Executive Summary: Multiple Linear Regression Baseline (Retail Store Inventory)
+
+## Overview
+This analysis evaluated whether a multiple linear regression model could accurately predict order volume (**`Units Ordered`**) using three primary supply chain indicators: **`Inventory Level`**, **`Demand Forecast`**, and **`Discount`**.
+
+## Key Findings
+* **Model Fit ($R^2 \approx -0.0002$):** The linear baseline explained 0% of the variance in test set order volumes. Predicting the simple mean of `Units Ordered` yields equivalent predictive accuracy.
+* **Predictive Error (RMSE $\approx 52.24$ units):** The model produces an average test error of ~52 units per order. In an operational supply planning context, this level of error without explained variance is unviable for automated replenishment or purchasing decisions.
+* **Model Complexity & Overfitting:** Evaluating higher polynomial degrees (Degrees 2–4) demonstrated immediate divergence between train and test RMSE. Expanding interaction terms introduced high variance and severe overfitting on test data without improving baseline error.
+* **Residual Analysis:** Residual plots showed a random, uninformative scatter with no non-linear curvature, confirming that a standard linear combination of these raw features lacks direct explanatory power.
+
+## Operational Takeaway & Next Steps
+Linear regression assumes proportional, continuous relationships between inputs and outputs. In real-world supply chains, purchasing logic operates on **thresholds** (e.g., reorder points, safety stock triggers) and **constraints** (e.g., minimum order quantities, warehouse capacities) that create non-linear step functions.
+
+1. **Non-Linear Algorithms:** Transition from linear baselines to tree-based models (e.g., Random Forest, XGBoost) that natively capture operational step functions and decision thresholds.
+2. **Domain-Driven Feature Engineering:** Create operational ratio features, such as `Days of Inventory Remaining` ($\frac{\text{Inventory Level}}{\text{Demand Forecast}}$), to model reorder triggers directly.
+3. **Expand Operational Signals:** Incorporate lead times, promotional calendars, and supplier constraints to capture unmeasured drivers of order volume.
